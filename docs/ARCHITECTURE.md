@@ -815,3 +815,159 @@ Docker Development
 - 프론트엔드 테스트 10개 통과
 - 프론트엔드 Build / Lint 통과
 - 동시 접속 부하 테스트 및 실제 운영 환경 검증은 미실시
+
+---
+
+## Sprint 23
+
+### Deployment & Monitoring
+
+```text
+User Browser
+  ↓
+Vercel
+  ├── React
+  ├── TypeScript
+  ├── Vite Production Build
+  ├── React Router
+  └── SPA Rewrite
+  ↓
+HTTPS REST API
+  ↓
+Render
+  ├── Docker
+  ├── FastAPI
+  ├── Uvicorn
+  ├── CORS Middleware
+  ├── Signal Engine
+  ├── APScheduler
+  └── Health Check
+  ↓
+Neon PostgreSQL
+  ├── Flow
+  ├── FlowNode
+  ├── Evidence
+  └── FlowLink
+```
+
+### External Data Integration
+
+```text
+Yahoo Finance / FRED / Finnhub
+  ↓
+Signal Collector
+  ↓
+Signal Filter
+  ↓
+Signal Engine
+  ↓
+Flow / FlowNode / Evidence
+  ↓
+Cross-Flow Linking
+  ↓
+Neon PostgreSQL
+  ↓
+FastAPI
+  ↓
+Vercel Frontend
+```
+
+### Deployment Pipeline
+
+```text
+Local Development
+  ↓
+Git Commit / Push
+  ↓
+GitHub (main)
+  ├── Render Auto Deploy
+  │     ├── Docker Image Build
+  │     ├── FastAPI Startup
+  │     └── Health Check
+  │
+  └── Vercel Auto Deploy
+        ├── npm Install
+        ├── TypeScript Compile
+        ├── Vite Build
+        └── Production Deployment
+```
+
+### Environment Configuration
+
+```text
+Local Development
+  └── .env
+
+Docker Development
+  └── .env.docker
+
+Production Backend (Render)
+  ├── DATABASE_URL
+  ├── FRED_API_KEY
+  ├── FINNHUB_API_KEY
+  └── OpenAI Configuration
+
+Production Frontend (Vercel)
+  └── VITE_API_BASE_URL
+```
+
+### Production Routing
+
+```text
+Browser Request
+  ↓
+Vercel SPA Rewrite
+  ↓
+index.html
+  ↓
+React Router
+  ├── /
+  ├── /flows/{flow_id}
+  ├── /timeline
+  └── /search
+  ↓
+API Client
+  ↓
+Render FastAPI
+  ↓
+CORS Origin Validation
+  ↓
+API Response
+```
+
+### Monitoring
+
+- Render Application Logs 기반 서버 상태 확인
+- HTTP Status Code 기반 API 응답 확인
+- Signal Engine 실행 로그 기반 Scheduler 상태 확인
+- Network Metrics 기반 네트워크 사용량 확인
+- /openapi.json 기반 Health Check
+- GitHub Commit 기반 배포 이력 관리
+
+### Validation
+
+- Neon PostgreSQL 연결 및 Alembic Migration 검증
+- Render 백엔드 Production Deployment 성공
+- Vercel 프론트엔드 Production Deployment 성공
+- 프론트엔드 및 백엔드 API 연동 검증
+- Home Dashboard 정상 출력 확인
+- Market Timeline 및 자산 필터 검증
+- Unified Search 및 날짜 필터 검증
+- Flow Detail 및 Explainability UI 검증
+- Ask SignalFlow 기본 분석 응답 검증
+- SPA 상세 페이지 직접 접근 및 새로고침 검증
+- Signal Engine 10분 주기 자동 실행 확인
+- 백엔드 전체 테스트 85개 통과
+- 프론트엔드 테스트 10개 통과
+- 프론트엔드 Production Build 및 ESLint 통과
+- 기존 API 및 데이터베이스 스키마 유지
+
+### Production Limitations
+
+- Render 무료 인스턴스의 Cold Start 발생 가능
+- 인스턴스 비활성 상태에서 Scheduler 연속 실행 제한
+- CPU 및 메모리 Metrics 조회 제한
+- Health Check는 API 응답 상태만 검증
+- 실제 OpenAI API 응답 미검증
+- 근거 부족 시 원인 분석 설명력 제한
+- 동시 접속 부하 테스트 미실시

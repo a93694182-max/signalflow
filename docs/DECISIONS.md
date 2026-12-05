@@ -309,3 +309,28 @@
 - 개발 환경의 백엔드 포트는 127.0.0.1:8000으로 제한
 - 실제 운영 배포 설정은 Sprint 23에서 별도 검토
 - 기존 API Endpoint 및 데이터베이스 스키마 변경 없음
+
+---
+
+## Sprint 23
+
+- 운영 백엔드 배포 플랫폼은 Render 사용
+- 운영 프론트엔드 배포 플랫폼은 Vercel 사용
+- 운영 데이터베이스는 Neon PostgreSQL 사용
+- 기존 Dockerfile을 Render 배포에 재사용
+- 운영 데이터베이스에 Alembic Migration 적용
+- 운영 환경변수는 각 배포 플랫폼에서 별도로 관리
+- PostgreSQL 연결 드라이버는 psycopg2 사용
+- 프론트엔드 API 주소는 VITE_API_BASE_URL로 관리
+- 운영 API Base URL에 /api 경로 포함
+- CORS는 로컬 개발 주소와 운영 프론트엔드 주소만 허용
+- React Router의 직접 접근 및 새로고침을 위해 SPA Rewrite 적용
+- GitHub main 브랜치 기반 자동 배포 사용
+- Health Check는 /openapi.json 응답을 기준으로 확인
+- Scheduler 실행 주기는 기존 10분 유지
+- OpenAI 비활성화 상태에서는 Template Fallback 사용
+- 운영 모니터링은 Render Logs 및 Network Metrics 활용
+- 포트폴리오 운영 비용 절감을 위해 무료 플랜 사용
+- 무료 인스턴스의 Cold Start 및 Scheduler 실행 제한 허용
+- CPU 및 메모리 Metrics는 무료 플랜 제한으로 미검증
+- 기존 API Endpoint 및 데이터베이스 스키마 변경 없음

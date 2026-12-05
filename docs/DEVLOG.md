@@ -586,3 +586,45 @@
 - 컨테이너 재시작 및 서비스 상태 검증
 - 기존 API 및 데이터베이스 스키마 유지
 - 배포 준비를 위한 실행 환경 기반 마련
+
+
+---
+
+## 2026-12-05 | Sprint 23 진행
+
+- Render 기반 FastAPI 백엔드 배포
+- 운영 PostgreSQL 데이터베이스 연동
+- 운영 환경변수 설정
+- Vercel 기반 React 프론트엔드 배포
+- VITE_API_BASE_URL 운영 환경 설정
+- 운영 프론트엔드 Origin CORS 허용
+- Vercel SPA Rewrite 설정
+- 상세 페이지 새로고침 404 오류 해결
+- Home Dashboard 운영 환경 검증
+- Market Timeline 및 자산 필터 검증
+- Unified Search 및 날짜 필터 검증
+- Flow Detail 및 Explainability UI 검증
+- Ask SignalFlow 기본 분석 응답 검증
+- Signal Engine 10분 주기 자동 실행 검증
+- Render 운영 로그 및 네트워크 Metrics 확인
+- Health Check 응답 검증
+- 백엔드 전체 테스트 85개 통과
+- 프론트엔드 테스트 10개 통과
+- 프론트엔드 Production Build 및 ESLint 통과
+
+### Sprint 23 완료 ✅
+
+- Render 및 Vercel 기반 서비스 배포 완료
+- 운영 데이터베이스 및 프론트엔드 연동 완료
+- 주요 사용자 기능 운영 환경 검증
+- 스케줄러 자동 실행 및 기본 모니터링 검증
+- 기존 API 및 데이터베이스 스키마 유지
+
+### 운영 환경 제한 사항
+
+- Render 무료 인스턴스의 비활성 상태 전환 및 Cold Start
+- 무료 플랜의 CPU 및 메모리 Metrics 조회 제한
+- Health Check의 데이터베이스 상태 검증 제한
+- Ask SignalFlow 기본 분석 모드 검증
+- 실제 OpenAI 답변 생성 미검증
+- 외부 원인 근거 부족 시 분석 설명력 제한
